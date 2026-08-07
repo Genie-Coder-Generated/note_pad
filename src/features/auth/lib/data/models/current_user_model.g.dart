@@ -15,7 +15,7 @@ CurrentUserModel _$CurrentUserModelFromJson(Map<String, dynamic> json) =>
       avatarUrl: json['avatarUrl'] as String?,
       tokenModel: json['tokenModel'] == null
           ? null
-          : TokenEntity.fromJson(json['tokenModel'] as Map<String, dynamic>),
+          : TokenModel.fromJson(json['tokenModel'] as Map<String, dynamic>),
       emailVerified: json['emailVerified'] as bool? ?? false,
       isPhoneVerified: json['isPhoneVerified'] as bool? ?? false,
     );
