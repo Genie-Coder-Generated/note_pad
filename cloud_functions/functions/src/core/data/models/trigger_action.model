@@ -1,0 +1,18 @@
+import { OperationType } from '../enum/operation_type.enum';
+import { TriggerActionType } from '../enum/trigger_action_type.enum';
+import { TriggerEventType } from '../enum/trigger_event_type.enum';
+import { CounterModel } from './counter_model.model';
+import { FieldMapModel } from './field_map_model.model';
+import { NotificationPayloadModel } from './notification_payload.model';
+
+export interface TriggerActionModel {
+    triggerActionType: TriggerActionType;
+    eventType: TriggerEventType;
+    targetPaths: string[];
+    fetchPath: string;
+    fetchFields: string[];
+    targetFieldMappings?: FieldMapModel[];
+    fetchFieldMappings?: FieldMapModel[];
+    counterFields?: CounterModel[];
+    notificationPayload?: NotificationPayloadModel;
+}

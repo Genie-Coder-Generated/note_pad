@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "259297199614",
+    "project_id": "note-pad-92e29",
+    "storage_bucket": "note-pad-92e29.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:259297199614:android:9d8963f5e5c0cc72266caf",
+        "android_client_info": {
+          "package_name": "com.example.note_pad"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAgFBOTt77Jxlu4OAPaAi06qN-YV0qPaR4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

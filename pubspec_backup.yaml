@@ -1,0 +1,28 @@
+dependencies:
+
+
+  register:
+    path: ./src/config/register
+  root_land:
+    path: ./src/config/root_land
+  router:
+    path: ./src/config/router
+  theme:
+    path: ./src/features/theme
+
+
+  flutter_bloc: ^9.1.1
+  flutter_localization: ^0.4.1
+  navigation_without_context: ^0.0.5
+  theme_setting: ^0.1.2
+  language_translator: ^0.0.8
+  get_it_di_global_variable: ^0.0.8
+
+flutter:
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/
+    - assets/images/onboarding/
+    - assets/images/auth/
+    - assets/images/profile/
+    - assets/locale/

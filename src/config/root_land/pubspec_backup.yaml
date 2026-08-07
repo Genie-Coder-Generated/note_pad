@@ -1,0 +1,11 @@
+dependencies:
+
+  drawer:
+    path: ../../features/drawer
+  auth:
+    path: ../../features/auth
+    
+  note:
+    path: ../../features/note
+
+  get_it_di_global_variable: ^0.0.8

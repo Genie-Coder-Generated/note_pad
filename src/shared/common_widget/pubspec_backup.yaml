@@ -1,0 +1,10 @@
+dependencies:
+
+  app_constants:
+    path: ../../shared/app_constants
+    
+  app_style: ^0.0.5
+  app_toast: ^0.0.6
+  date_time_converter: ^0.0.6
+  
+  

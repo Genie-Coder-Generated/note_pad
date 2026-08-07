@@ -1,0 +1,20 @@
+dependencies:
+  user:
+    path: ../../features/user
+  note:
+    path: ../../features/note
+
+  root_land:
+    path: ../../config/root_land
+  intro:
+    path: ../../features/intro
+  about_us:
+    path: ../../features/about_us
+  contact_us:
+    path: ../../features/contact_us    
+  auth:
+    path: ../../features/auth
+  drawer:
+    path: ../../features/drawer    
+    
+  get_it_di_global_variable: ^0.0.6

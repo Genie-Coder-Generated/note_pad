@@ -1,0 +1,7 @@
+// Enums for clarity and type safety
+export enum TriggerActionType {
+    sync = 'sync',
+    fetchAndSync = 'fetchAndSync',
+    fieldCounter = 'fieldCounter',
+    sendNotification = 'sendNotification',
+}

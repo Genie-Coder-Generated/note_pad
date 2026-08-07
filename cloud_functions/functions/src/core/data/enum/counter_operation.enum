@@ -1,0 +1,5 @@
+export enum CounterOperation {
+  increment = 'increment',
+  decrement = 'decrement',
+  delta = 'delta',
+}

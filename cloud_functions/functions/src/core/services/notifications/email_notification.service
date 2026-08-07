@@ -1,0 +1,41 @@
+// email_notification_service.ts
+import { NotificationPayloadModel } from '../../data/models/notification_payload.model';
+import { EnvironmentConfig } from './environment_config';
+import { INotificationService } from './notification_service.interface';
+import * as nodemailer from 'nodemailer';
+
+
+
+/** Sends emails using Gmail via nodemailer. */
+export class EmailNotificationService implements INotificationService {
+    private readonly transporter: nodemailer.Transporter;
+
+    constructor() {
+        this.transporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: EnvironmentConfig.emailUser,
+                pass: EnvironmentConfig.emailPass,
+            },
+        });
+    }
+
+    async send(payload: NotificationPayloadModel): Promise<void> {
+        if (!payload.targetPath) {
+            console.warn('⚠️ No target email address specified.');
+            return;
+        }
+
+        const mailOptions = {
+            from: `"Cloud Notification" <${EnvironmentConfig.emailUser}>`,
+            to: payload.targetPath,
+            subject: payload.title,
+            text: payload.body ?? '',
+            html: `<p>${payload.body ?? ''}</p>${payload.imageUrl ? `<img src="${payload.imageUrl}" />` : ''}`,
+        };
+
+        await this.transporter.sendMail(mailOptions);
+        console.log(`📧 Email sent successfully to ${payload.targetPath}`);
+    }
+}
+

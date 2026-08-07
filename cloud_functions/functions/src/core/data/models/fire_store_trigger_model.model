@@ -1,0 +1,9 @@
+import { TriggerEventType } from "../enum/trigger_event_type.enum";
+import { TriggerActionModel } from "./trigger_action.model";
+
+export interface FireStoreTriggerModel {
+  triggerName: string;
+  eventType: TriggerEventType;
+  documentPath: string;
+  actions: TriggerActionModel[];
+}

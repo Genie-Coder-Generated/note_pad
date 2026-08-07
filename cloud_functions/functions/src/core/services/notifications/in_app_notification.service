@@ -1,0 +1,35 @@
+import * as admin from 'firebase-admin';
+import { NotificationPayloadModel } from '../../data/models/notification_payload.model';
+import { INotificationService } from './notification_service.interface';
+import { FirestorePathUtil } from '../../utils/firestore_path_util';
+
+
+/**
+ * Handles saving in-app notifications inside Firestore.
+ */
+export class InAppNotificationService implements INotificationService {
+    private readonly db = admin.firestore();
+
+    async send(payload: NotificationPayloadModel): Promise<void> {
+        if (!payload.targetPath) {
+            console.warn('⚠️ No targetPath provided for in-app notification.');
+            return;
+        }
+
+        const [collectionPath, docId] = FirestorePathUtil.splitPath(payload.targetPath);
+
+        const data = {
+            ...payload,
+            timestamp: new Date().toISOString(),
+        };
+
+        if (docId) {
+            await this.db.collection(collectionPath).doc(docId).set(data, { merge: true });
+            console.log("💾 Notification saved → ${collectionPath}/${docId}");
+        } else {
+            await this.db.collection(collectionPath).add(data);
+            console.log("💾 Notification added to collection → ${collectionPath}");
+        }
+    }
+}
+

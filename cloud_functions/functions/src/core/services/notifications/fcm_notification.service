@@ -1,0 +1,42 @@
+import * as admin from 'firebase-admin';
+import { NotificationPayloadModel } from '../../data/models/notification_payload.model';
+
+export class FcmNotificationService {
+  async sendToUsers(userIds: string[], payload: NotificationPayloadModel): Promise<void> {
+    for (const uid of userIds) {
+      try {
+        const tokenSnap = await admin
+          .firestore()
+          .collection('users')
+          .doc(uid)
+          .collection('tokens')
+          .get();
+
+        const tokens = tokenSnap.docs.map(doc => doc.id);
+
+        if (!tokens.length) {
+          console.log(`⚠️ No FCM tokens found for user ${uid}`);
+          continue;
+        }
+
+        await admin.messaging().sendMulticast({
+          tokens,
+          notification: {
+            title: payload.title,
+            body: payload.body,
+            imageUrl: payload.imageUrl,
+          },
+          data: {
+            click_action: 'FLUTTER_NOTIFICATION_CLICK',
+            routerPath: payload.routerPath ?? '',
+            targetPath: payload.targetPath ?? '',
+          },
+        });
+
+        console.log(`✅ FCM notification sent to user ${uid}`, payload);
+      } catch (err) {
+        console.error(`❌ Failed to send FCM notification to user ${uid}:`, err);
+      }
+    }
+  }
+}

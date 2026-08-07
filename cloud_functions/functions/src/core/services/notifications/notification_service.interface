@@ -1,0 +1,8 @@
+import { NotificationPayloadModel } from "../../data/models/notification_payload.model";
+
+/**
+ * 🔹 Interface for notification services
+ */
+export interface INotificationService {
+    send(payload: NotificationPayloadModel): Promise<void>;
+}

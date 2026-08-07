@@ -1,0 +1,9 @@
+/**
+* 🔔 NotificationType
+* Determines how the notification will be delivered.
+*/
+export enum NotificationType {
+  fcm = 'fcm',
+  email = 'email',
+  inApp = 'inApp',
+}

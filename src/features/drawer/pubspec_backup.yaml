@@ -1,0 +1,25 @@
+dependencies: 
+  reusable_icon: ^0.0.3
+
+  navigation_without_context: ^0.0.5
+  router:
+    path: ../../config/router
+  theme:
+    path: ../theme
+    
+  # features
+  user:
+    path: ../../features/user
+    
+  theme_setting: ^0.1.2
+  
+  auth:
+    path: ../auth
+  
+  get_it_di_global_variable: ^0.0.8
+  reusable_image_widget: ^0.1.8
+  image_picker_adapter: ^0.0.8
+  firebase_auth: ^6.5.4
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  app_style: ^0.0.5

@@ -1,0 +1,23 @@
+import { CounterOperation } from '../enum/counter_operation.enum';
+
+export interface CounterModel {
+    from?: string;
+    to: string;
+    amount?: number;
+    operation?: CounterOperation;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

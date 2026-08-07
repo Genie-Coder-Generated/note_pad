@@ -1,0 +1,32 @@
+import { NotificationType } from "../enum/notification_type.enum";
+
+export interface NotificationPayloadModel {
+  title: string;
+  body?: string;
+  imageUrl?: string;
+  targetPath?: string; // Firestore path
+   /** Firestore paths for multiple target documents */
+  routerPath?: string; // App navigation path
+    /** Router paths for multiple navigation targets */
+  routerPaths?: string[];
+  tag?: string;
+  type?: NotificationType; // Default: PUSH
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

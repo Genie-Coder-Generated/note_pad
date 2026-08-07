@@ -1,0 +1,6 @@
+export enum TriggerEventType {
+  onDocumentCreated = 'onDocumentCreated',
+  onDocumentUpdated = 'onDocumentUpdated',
+  onDocumentDeleted = 'onDocumentDeleted',
+  onDocumentWritten = 'onDocumentWritten',
+}

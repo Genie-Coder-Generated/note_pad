@@ -1,0 +1,77 @@
+name: Initialize Flutter Project
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/**
+
+jobs:
+  flutter-initialization:
+    name: Flutter Initialization
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Check out the repository
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # Step 2: Set up Flutter with an explicit version
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.10.6' # Replace with the latest stable version of Flutter
+
+      # Step 3: Debugging Step: Verify Flutter Installation
+      - name: Debug Flutter
+        run: |
+          flutter doctor -v
+          flutter --version
+
+      # Step 4: Cache Flutter dependencies
+      - name: Cache Flutter dependencies
+        uses: actions/cache@v2
+          path: ~/.pub-cache
+        
+          key: ${{ runner.os }}-flutter-${{ hashFiles('pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-flutter-
+        
+      # Step 5: Create a new Flutter project
+      - name: Create Flutter Project
+          flutter create --org genie_coder_technology note_pad
+          mv note_pad/* .   # Move the project files to the root of the repository
+          mv note_pad/.* . || true  # Move hidden files (e.g., .gitignore), ignoring errors
+
+      # Step 3: Create the Flutter package template
+      # Ensure the src/features directory exists
+      - name: Create src/features directory
+          mkdir -p src/features  # Ensure the directory structure exists
+
+      # Define package names and create them
+      - name: Create multiple Flutter package templates
+          packages=( "note" "user"  ) # Define your package names
+          base_dir="src/features"
+          for package_name in "${packages[@]}"
+          do
+            flutter create --template=package "$base_dir/$package_name"
+          done
+
+      # Step 6: Commit the changes to the repository
+      - name: Commit Changes
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Initialize Flutter project via GitHub Actions" || echo "No changes to commit"
+
+      # Step 7: Push changes back to the repository
+      - name: Push Changes
+        
+          git push origin ${{ github.ref }}
+        
+      # Step 8: Upload the generated project as an artifact (optional)
+      - name: Upload Flutter Project
+        uses: actions/upload-artifact@v3
+          name: flutter-project
+          path: .

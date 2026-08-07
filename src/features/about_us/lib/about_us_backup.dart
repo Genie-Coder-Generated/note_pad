@@ -1,0 +1,1 @@
+export 'package:about_us/screens/about_us_screen.dart';
